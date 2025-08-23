@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping List App</title>
+    <link rel="icon" type="image/x-icon" href="images/shopping_cart.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#505B40',
+                        secondary: '#B66C48',
+                        background: '#FAF9F6',
+                        accent1: '#9BA187',
+                        accent2: '#8C421F'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Header -->
+    <header class="bg-primary text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-center space-x-3">
+                <svg class="w-8 h-8 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m6 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                </svg>
+                <h1 class="text-3xl font-bold">Shopping List</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Add Item Form -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <div class="p-6 mb-8">
+            <h2 class="text-2xl font-semibold text-primary mb-4">Add New Item</h2>
+                <form id="addItemForm" class="flex flex-col sm:flex-row gap-4">
+                    <input 
+                        type="text" 
+                        id="itemInput" 
+                        placeholder="Enter item name..." 
+                        class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+                        required
+                    >
+                    <button 
+                        type="submit" 
+                        class="bg-secondary hover:bg-accent2 text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200"
+                    >
+                        Add Item
+                    </button>
+                </form>
+            </div>
+
+            <!-- Shopping List -->
+            <div class="p-6 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-semibold text-primary">Shopping List</h2>
+                    <div class="flex gap-2">
+                        <button 
+                            id="saveListBtn" 
+                            class="bg-accent1 hover:bg-primary text-white font-semibold px-4 py-2 rounded-lg transition-colors duration-200"
+                        >
+                            Save List
+                        </button>
+                        <button 
+                            id="loadListBtn" 
+                            class="bg-accent1 hover:bg-primary text-white font-semibold px-4 py-2 rounded-lg transition-colors duration-200"
+                        >
+                            Load List
+                        </button>
+                        <button 
+                            id="clearListBtn" 
+                            class="bg-accent2 hover:bg-secondary text-white font-semibold px-4 py-2 rounded-lg transition-colors duration-200"
+                        >
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+                
+                <ul id="shoppingList" class="space-y-3">
+                    <!-- Items will be added here dynamically -->
+                </ul>
+                
+                <div id="emptyState" class="text-center py-8 text-gray-500">
+                    <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                    </svg>
+                    <p class="text-lg">Your shopping list is empty</p>
+                    <p class="text-sm">Add some items to get started!</p>
+                </div>
+            </div>
+
+            <!-- Saved Lists Section -->
+            <div class="p-6 mb-8">
+                <h2 class="text-2xl font-semibold text-primary mb-4">Saved Lists</h2>
+                <div id="savedLists" class="space-y-3">
+                    <!-- Saved lists will be displayed here -->
+                </div>
+            </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
